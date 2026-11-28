@@ -1,0 +1,32 @@
+{
+  "H1_tax": {
+    "methods": ["true_uniform", "true_gap"],
+    "schedules": ["stationary", "abrupt"],
+    "rhos": [0.0, 0.05, 0.25],
+    "deltas": [0.5]
+  },
+  "H2_lam_locality": {
+    "methods": ["lam_global", "lam_per_arm"],
+    "schedules": ["abrupt", "repeated", "drift"],
+    "rhos": [0.05, 0.1, 0.25, 0.5, 1.0],
+    "deltas": [0.5]
+  },
+  "H3_glr_locality": {
+    "methods": ["glr_global", "glr_local"],
+    "schedules": ["abrupt", "repeated", "drift"],
+    "rhos": [0.05, 0.1, 0.25, 0.5, 1.0],
+    "deltas": [0.5]
+  },
+  "H4_memory_under_ucb": {
+    "methods": ["sw_ucb", "lam_ucb"],
+    "schedules": ["abrupt"],
+    "rhos": [0.05, 0.25, 1.0],
+    "deltas": [0.5]
+  },
+  "H5_drift": {
+    "methods": ["glr_local", "lam_ucb"],
+    "schedules": ["drift"],
+    "rhos": [0.05, 0.25, 1.0],
+    "deltas": [0.5]
+  }
+}

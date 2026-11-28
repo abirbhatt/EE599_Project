@@ -1,0 +1,17 @@
+{
+  "k": 20,
+  "sigma": 0.3,
+  "horizon": 50000,
+  "change_fraction": 0.5,
+  "rhos": [0.05, 0.1, 0.25, 0.5, 1.0],
+  "deltas": [0.5, 1.0],
+  "seeds": 20,
+  "windows": [8, 32, 128, 512, 2048, 8192],
+  "epsilon": 0.1,
+  "fixed_memory": 128,
+  "restart_period": 4096,
+  "trace_every": 250,
+  "recovery_consecutive_visits": 3,
+  "recovery_tolerance_fraction": 0.25,
+  "schedules": ["abrupt", "drift"]
+}

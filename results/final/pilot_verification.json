@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "rows_checked": 210,
+  "scenarios": 6,
+  "seeds_per_scenario": 5,
+  "checks": [
+    "complete unique method grid",
+    "finite nonnegative regret",
+    "independently recomputed exact random expectation",
+    "independently recomputed exact uniform exploration tax",
+    "best-arm change metadata",
+    "five-sigma Monte Carlo sanity gate"
+  ],
+  "scenario_z_scores": [
+    {
+      "schedule": "abrupt",
+      "rho": 0.05,
+      "delta": 0.5,
+      "z_random": -1.2985154779203443,
+      "z_true_uniform": -0.13670834456022002
+    },
+    {
+      "schedule": "abrupt",
+      "rho": 0.25,
+      "delta": 0.5,
+      "z_random": -0.7353534376577067,
+      "z_true_uniform": -0.5599415321635673
+    },
+    {
+      "schedule": "abrupt",
+      "rho": 1.0,
+      "delta": 0.5,
+      "z_random": 0.8133005426259287,
+      "z_true_uniform": -0.3501474067138757
+    },
+    {
+      "schedule": "drift",
+      "rho": 0.05,
+      "delta": 0.5,
+      "z_random": -1.3040933323035278,
+      "z_true_uniform": -0.2799127421551921
+    },
+    {
+      "schedule": "repeated",
+      "rho": 0.05,
+      "delta": 0.5,
+      "z_random": -1.6312137970007536,
+      "z_true_uniform": -0.07642091079944059
+    },
+    {
+      "schedule": "stationary",
+      "rho": 0.0,
+      "delta": 0.5,
+      "z_random": -1.8387291791428095,
+      "z_true_uniform": -0.16881387879280424
+    }
+  ]
+}

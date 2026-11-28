@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "training_rows": 400,
+  "methods": [
+    "d_ucb",
+    "glr_global",
+    "glr_local",
+    "locked_global",
+    "sw_ucb"
+  ],
+  "candidates_per_method": 4,
+  "seed_range": [
+    100,
+    109
+  ],
+  "shared_glr": {
+    "alpha": 0.02,
+    "threshold": 10.0
+  },
+  "checks": [
+    "complete unique training grid",
+    "no evaluation seeds",
+    "finite nonnegative regret",
+    "all candidate means and selections",
+    "matched GLR settings",
+    "source and raw data hashes"
+  ]
+}

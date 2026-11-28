@@ -1,0 +1,20 @@
+{
+  "k": 20,
+  "sigma": 0.3,
+  "horizon": 50000,
+  "change_fraction": 0.5,
+  "families": ["repeated_close", "repeated_wide"],
+  "stable_gaps": {"repeated_close": 0.03, "repeated_wide": 0.1},
+  "rhos": [0.05, 0.1, 0.25, 0.5, 1.0],
+  "deltas": [0.5, 1.0],
+  "conditions": ["single", "repeated"],
+  "repeat_period": 5000,
+  "seed_start": 2000,
+  "n_seeds": 50,
+  "matched_epsilon": 0.1,
+  "trace_every": 250,
+  "bootstrap_samples": 50000,
+  "bootstrap_seed": 73000,
+  "family_alpha": 0.05,
+  "primary_partial_change_cells": 16
+}

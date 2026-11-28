@@ -1,0 +1,47 @@
+# Integration handoff for the final report
+
+This is the code and data handoff for integrating LAM into the common bandit harness. Run all commands from the project root. The archive contains the final-report plan PDF, source, configuration, tests, and a sample result table; it omits the large saved trajectories. No GitHub remote is configured in this local copy, so the archive itself is the transfer artifact. The recipient can place it in a shared repository.
+
+The sender can rebuild the archive with `python make_team_handoff.py` after local changes. The recipient should open `START_HERE.md` first, then run the quick-start commands below.
+
+## Quick start
+
+Use Python 3.12 and install `requirements.txt` (the existing dependency lock was tested with Python 3.12). Run `python -m pytest -q`; the original pre-integration suite had 18 tests, and additional final-harness tests are included. Run `python run_experiments.py --smoke --output results/smoke` for a short baseline check; `python run_experiments.py --config configs/frozen.json --output results/full` is the original full benchmark command. The included `sample_runs.csv` is extracted from `results/full/runs.csv` and retains the same columns. `results/full/summary.csv` is an aggregate table. The full 20-seed benchmark is already complete and should not be confused with the planned unified final grid.
+
+## Estimator and policy contract
+
+`bandits/estimators.py` defines a structural `Estimator` protocol: `update(arm: int, r: float, t: int) -> None` and vector properties `reward`, `n_eff`, `w_eff` of length K. A single estimator object holds all arms. `SlidingWindow(k, window)` is the example implementation; its windows are genuine FIFO buffers of the last W **visits to each arm**. LAM scales are discounted means and should remain a distinct implementation. `reward` is the post-update estimate; `n_eff` controls forced sampling of unseen arms; `w_eff` is logged at trace times. Global LAM can keep per-arm scale means and a single shared weight vector within one object.
+
+The separately implemented final-report SW-UCB in `bandits/final_policies.py` uses a window of global **rounds**, following its published convention. Do not conflate its tau with the visit-count W of the frozen estimator benchmark.
+
+`bandits/runner.py` exposes `run_estimator(env, estimator, randoms, epsilon=.1, trace_every=250, policy=None)`. The legacy optional policy is called **before** observing the reward as `policy(estimator, t, random_row) -> arm`. Its returned arm is then passed to `estimator.update`. A policy object may own `last_visit`, alarms, and exploration state. For index methods, the new `bandits/final_policies.py` supplies a `Policy` protocol and a unified driver. Do not let a learned policy read `env.means`, `env.budgets`, or future noise.
+
+`choose_arm` first samples an unseen arm uniformly using `random_row[2]`. Otherwise, if `random_row[0] < epsilon`, it samples uniformly using `random_row[1]`. Exploitation selects the maximum estimate and breaks ties uniformly with `random_row[2]`. `policy_randomness(horizon, seed)` returns a T by 3 array from `SeedSequence([seed, 300])`; reward noise uses `[seed, 200]`; geometry uses `[seed, 100]`. Common random numbers make paired comparisons possible even if policies choose different actions.
+
+## Environment semantics
+
+`make_environment` in `bandits/environment.py` implements the frozen 20-arm benchmark. Initial arm 0 has mean 0.3; the others are uniform on [0, 0.2]. At rho<1, changed arms are sampled from arms 1..19 and receive +Delta. Thus every changed arm overtakes the old incumbent after an abrupt jump; in drift, this happens during the ramp. At rho=1, arm 0 drops by Delta and every other arm rises by Delta. The abrupt change is at t=25,000 (zero-based), while drift progresses through approximately t=30,000. This benchmark is **not** the U(0,1) geometry used in some theory calculations.
+
+At rho<1, the incumbent before the first change is never in the changed set, but a promoted changed arm becomes the incumbent afterward. Thus the current best arm **can** be changed at a later repeated event. In the primary repeated schedule, changed arms toggle back to their original level at the second event and rise again at the third. Each upward event creates a new best arm under the pinned Delta values; downward events restore the original incumbent. `bandits/final_environment.py` implements this primary repeated schedule and a true stationary rho=0 case.
+
+`bandits/sensitivity.py` has a separate close/wide repeated geometry. Its changed arms switch **between two fixed levels**, so every 5,000 rounds they return to the previous level; they do not accumulate successive Delta shifts. It is supplementary, not the primary benchmark. The final harness should use the primary geometry for abrupt, repeated, drift, and a true stationary rho=0 control. `configs/frozen.json` and `configs/confirmation.json` record completed studies; the final grid should get its own locked config.
+
+## Traces, recovery, and alarms
+
+`run_estimator` returns `(actions, post_update_estimates, cumulative_regret, trace_times, w_eff_trace)`. The trace has shape `(number_of_trace_times, K)` and is sampled every 250 rounds by default. `bandits/metrics.py::recovery_delays` is a **retrospective estimate-accuracy proxy**: a changed arm recovers after three consecutive visited post-update estimates are within Delta/4 of its current true mean; missed events are right-censored. It does not detect changes online.
+
+For online alarms, use a separate event schema with at least `(method, arm, change_round, alarm_round, pull_index, threshold)`, plus the pre/post statistic or state needed to audit up-crossings. For LAM, log the transition at **each update**, require short-scale mass to have been below threshold for at least three previous visits, and exclude weight resets from alarms. A missed event has no valid alarm in the following 5,000 rounds; false-alarm rate is reported per 1,000 pulls, separately on unchanged arms and changed arms before change. Do not treat the 250-round horizon trace as an alarm log. GLR and LAM should emit the same event schema.
+
+`bandits/final_metrics.py::alarm_metrics` scores emitted per-update alarm events after a trajectory is complete. It attaches each event's known change round only for evaluation, clips follow-up at the next change, and returns misses plus exposure-normalized false alarms. A compatible alarm object has `arm` and `alarm_round` fields; `GaussianGLRUCB` provides the working example. C's LAM alarm events should be passed to the same scorer.
+
+## Ownership and checks
+
+B maintains the environment, common harness, reference policies, UCB/GLR baselines, runner, and shared results. C ports per-arm LAM, global LAM, gap exploration, and LAM alarm logic through the documented interfaces. A owns the two-sided theory and exploration-tax derivation. For a regression check, reproduce a frozen baseline CSV row with the included code before comparing LAM. Existing source and results are archived as evidence; the final-report grid must be separately tuned and locked before evaluation. The U(0,1) random-policy expectation (~22,600) and uniform-epsilon tax (~2,260) are **not** valid fixed sanity targets for this benchmark geometry.
+
+For the final runner, C can provide `bandits/lam_final.py` with `make_policies(env, cfg, selections)` yielding `(method_name, policy)` pairs. Each policy must implement `select(t, random_row)` and `update(arm, reward, t)` and expose `.alarms` for the LAM detection comparison. Expose `.w_eff` (or `.estimator.w_eff`) so the runner logs effective-horizon traces. Use names `lam_per_arm`, `lam_global`, and optionally `lam_ucb` for the standard result plots. `run_final_cell.py` refuses to run the final grid if this plugin is missing. A short integration smoke test can use `--provisional --allow-missing-lam --horizon 1000`. B training uses `tune_final_baselines.py` followed by `reconcile_locality_lock.py` to select one shared GLR setting; full evaluation uses the per-cell runner through `run_final_local.py` or `scripts/final_array.sbatch`. Parameter selection must be shared and locked before either full launcher is used.
+
+Each B-owned tunable method has four candidate settings on training seeds 100..109 and the two predeclared abrupt cells. Please give each principal LAM variant the same four-candidate budget for the main comparison. The project plan allows up to 12, but using more for one side would make the tuning effort unequal. If LAM's pre-existing settings are retained, disclose their selection history instead of treating them as independently tuned on this grid.
+
+The primary locality contrast must hold exploration and all LAM hyperparameters fixed; only the per-arm versus shared mixture-weight update changes. Likewise, the GLR local/global restart contrast should use one jointly selected (alpha, boundary) pair, so restart scope is the only treatment difference. Variant-specific tuning can be shown separately as a performance comparison, not used to attribute a gain to locality.
+
+When the B tuning finishes, `results/final/tuning/locked_baselines_shared.json` is the lock used by the final comparison. The adjacent `locked_baselines.json` records independently selected candidates before the shared GLR postprocessing and is retained only as provenance. The final lock generator verifies hashes of both files and all raw training rows.

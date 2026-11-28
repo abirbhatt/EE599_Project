@@ -1,0 +1,23 @@
+{
+  "parameters": {
+    "eta": 1.0,
+    "alpha": 0.001,
+    "c": 0.5,
+    "c0": 0.1,
+    "control_window": 32
+  },
+  "candidates_per_method": {
+    "global_gap": 4,
+    "lam_per_arm": 0,
+    "lam_global": 0,
+    "lam_ucb": 0
+  },
+  "control_training_mean_regret": {
+    "8": 3703.2155610455657,
+    "32": 2166.759781119146,
+    "128": 2784.5311838230273,
+    "512": 4212.785073637097
+  },
+  "stale_pull_reset": false,
+  "selection_history": "eta, alpha, c, c0 retained from the milestone: coordinate-wise tuning on seeds 100-104 in the milestone U(0,1)+promotion environment at rho=0.1. Not retuned on this grid. lam_ucb uses the harness ucb_bonus (untuned). global_gap window: 4 candidates (B locked_global grid) on seeds 100-109, abrupt rho in {0.05,0.25}, Delta=0.5, by mean regret."
+}

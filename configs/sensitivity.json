@@ -1,0 +1,16 @@
+{
+  "k": 20,
+  "sigma": 0.3,
+  "horizon": 50000,
+  "change_fraction": 0.5,
+  "rhos": [0.05, 0.1, 0.25, 0.5, 1.0],
+  "deltas": [0.5, 1.0],
+  "train_seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109],
+  "test_seeds": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019],
+  "epsilons": [0.02, 0.05, 0.1, 0.2],
+  "windows": [8, 16, 32, 64, 128, 512, 2048, 8192],
+  "families": ["original_abrupt", "original_drift", "repeated_close", "repeated_wide"],
+  "repeat_period": 5000,
+  "stable_gaps": {"repeated_close": 0.03, "repeated_wide": 0.1},
+  "trace_every": 250
+}

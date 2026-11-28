@@ -1,0 +1,64 @@
+{
+  "status": "training_only",
+  "tuning_seed_range": [
+    100,
+    109
+  ],
+  "evaluation_seed_range": [
+    0,
+    49
+  ],
+  "candidate_count_per_method": {
+    "d_ucb": 4,
+    "glr_global": 4,
+    "glr_local": 4,
+    "locked_global": 4,
+    "sw_ucb": 4
+  },
+  "selections": {
+    "d_ucb": {
+      "parameters": {
+        "gamma": 0.9995
+      },
+      "mean_regret": 2136.4332912719346,
+      "n_scores": 20
+    },
+    "glr_global": {
+      "parameters": {
+        "alpha": 0.02,
+        "threshold": 20.0
+      },
+      "mean_regret": 1790.8830295729974,
+      "n_scores": 20
+    },
+    "glr_local": {
+      "parameters": {
+        "alpha": 0.02,
+        "threshold": 10.0
+      },
+      "mean_regret": 1982.400746513958,
+      "n_scores": 20
+    },
+    "locked_global": {
+      "parameters": {
+        "window": 32
+      },
+      "mean_regret": 2265.365042899951,
+      "n_scores": 20
+    },
+    "sw_ucb": {
+      "parameters": {
+        "window": 2048
+      },
+      "mean_regret": 2100.722359713397,
+      "n_scores": 20
+    }
+  },
+  "source_sha256": {
+    "configs\\final_report.json": "cce47d2632475d997cee7bf9aa9e3cb624e40727fa3e87143fb58aaa9fe8be5f",
+    "bandits\\final_environment.py": "fd8b1d4e50b6e64dfe1aa639adb27162ee09b1a996698605c3952838805d208c",
+    "bandits\\final_policies.py": "6553a0340c7d4b2ce7bb49399d0d4d69ba83b954465ac92152c612fff5591932",
+    "bandits\\runner.py": "96fb89797a4ee3a534c2ecf60e7b0110a22c926fc77a65e7227fa4f93d7951f4",
+    "tune_final_baselines.py": "4ab3c7c850195b6a0d0042fdd9d338003d93a8e96fc8b6b3e21ee6524bd01fe5"
+  }
+}
