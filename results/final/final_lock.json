@@ -1,0 +1,69 @@
+{
+  "status": "prepared",
+  "required_git_state": "tagged_commit_at_HEAD",
+  "tuning_seed_range": [
+    100,
+    109
+  ],
+  "evaluation_seed_range": [
+    0,
+    49
+  ],
+  "selections": {
+    "d_ucb": {
+      "parameters": {
+        "gamma": 0.9995
+      },
+      "mean_regret": 2136.4332912719346,
+      "n_scores": 20
+    },
+    "glr_global": {
+      "parameters": {
+        "alpha": 0.02,
+        "threshold": 10.0
+      },
+      "mean_regret": 1793.2617612368347,
+      "n_scores": 20
+    },
+    "glr_local": {
+      "parameters": {
+        "alpha": 0.02,
+        "threshold": 10.0
+      },
+      "mean_regret": 1982.400746513958,
+      "n_scores": 20
+    },
+    "locked_global": {
+      "parameters": {
+        "window": 32
+      },
+      "mean_regret": 2265.365042899951,
+      "n_scores": 20
+    },
+    "sw_ucb": {
+      "parameters": {
+        "window": 2048
+      },
+      "mean_regret": 2100.722359713397,
+      "n_scores": 20
+    }
+  },
+  "source_sha256": {
+    "configs/final_report.json": "cce47d2632475d997cee7bf9aa9e3cb624e40727fa3e87143fb58aaa9fe8be5f",
+    "configs/final_hypotheses.json": "094f6a0100e11cae70baf15752bebbc29f95462cc38835c28c9b9910fc0eb155",
+    "bandits/final_environment.py": "fd8b1d4e50b6e64dfe1aa639adb27162ee09b1a996698605c3952838805d208c",
+    "bandits/final_policies.py": "6553a0340c7d4b2ce7bb49399d0d4d69ba83b954465ac92152c612fff5591932",
+    "bandits/final_metrics.py": "d05e76fc56615417d6a2e294b3a77a2ae96f706773ae324ff289d810496d3cc0",
+    "bandits/final_stats.py": "7e92898d235168ecf9ff704803a27d5572bd148cea75a20c22f4f8407284d4e4",
+    "bandits/lam_final.py": "b9c7a26be8fb6232ede756221d6f049168431a799c5a42ed53de558f9aa2fa28",
+    "bandits/runner.py": "96fb89797a4ee3a534c2ecf60e7b0110a22c926fc77a65e7227fa4f93d7951f4",
+    "run_final_cell.py": "7c3bed9e991f2ba32694c6b0f916b50b7e59c580b520da5a50336d8900428ce9",
+    "run_glr_detection_sweep.py": "7279fa729e67091e15a00053fec27b2af9fef8873e4cc92a52c6d9fcbc5d0037",
+    "reconcile_locality_lock.py": "2b691d6852fa322f2c9ddb20322a356dc150657967b0976b1e5efd6632b3a602",
+    "analyze_final_grid.py": "676dec35d9943ef89c471cb1056862fc37cdf37f3b8ef0e4f7b95af69c987ddf",
+    "results/final/tuning/runs.csv": "81cfd0362534a45481f97e81e5f049c9047d5b7978c3606841057db7bcfa6823",
+    "results/final/tuning/locked_baselines.json": "8443e900a0a2f1e8aeac1b981e7c75f67724639c98c0f0c151397fbc571df8db",
+    "results/final/tuning/locked_baselines_shared.json": "689632617deb0526aa0ed436c0722b886e6c780663466c243ee36e65da446b58",
+    "configs/lam_final.json": "ca299eafeb923dd8be64c5eb3f2be6f3ac9f95bb65905f401bdfef6520ebcf19"
+  }
+}
