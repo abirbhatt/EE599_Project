@@ -1,69 +1,56 @@
-# EE 599 — Part B: environments, baselines and experiment harness
+# Selective Forgetting in Non-Stationary Bandits
 
-This implements Person B's bandit milestone from `EE_599_proposal.pdf` and the revised team plan. The original proposal files are preserved. Person A's theorem and Person C's LAM/exploration algorithm are not claimed as implemented.
+EE599 final project: Abir Bhatt, Shuaiyu Jiang, Sheel Shah.
 
-For the current consolidated findings, start with `docs/BASELINES_WRITEUP.md` and `results/confirmation/analysis.md`. Original baseline results, exploratory tuning, and independent confirmation are stored separately so their different claims remain distinguishable.
+We study whether **per-arm memory** helps when only a fraction ρ of a bandit's arms change. The repo contains the benchmark (20-arm Gaussian bandit, T = 50,000), the global-memory and UCB-family baselines, the privileged selective-retention references, **Local Adaptive Memory (LAM)** with its shared-weight control, and every per-seed result behind the report.
 
-## Run
+## Layout
 
-Python 3.12 was used. On this machine a working interpreter and dependencies are already installed under `.runtime/python/` (excluded from version control).
+| Path | Contents |
+|---|---|
+| `bandits/` | Environments (`environment.py`, `final_environment.py`), estimators and baselines (`estimators.py`, `final_policies.py`), selective-retention studies (`sensitivity.py`, `confirmation.py`), LAM (`lam_final.py`), metrics and statistics |
+| `configs/` | Frozen configurations: `frozen.json` (core grid), `sensitivity.json`, `confirmation.json`, `final_report.json` (31-cell final grid), `lam_final.json`, `final_hypotheses.json` |
+| `run_experiments.py` | Core single-change baseline grid → `results/full/` |
+| `tune_final_baselines.py`, `reconcile_locality_lock.py`, `tune_lam_control.py`, `freeze_final.py` | Tuning on seeds 100–109 and the git-tagged lock (`results/final/final_lock.json`) |
+| `run_final_cell.py`, `run_glr_detection_sweep.py`, `partc_scripts/lam_alarm_sweep.py` | Run one final-grid cell / seed, and the detection sweeps |
+| `partc_scripts/launch_mac.py`, `launch_det.py`, `run_mac.sh`, `run_final_local.py`, `scripts/final_array.sbatch` | Resumable parallel launchers (laptop or Slurm) |
+| `analyze_final_grid.py`, `partc_scripts/partc_analysis.py`, `partc_scripts/gain_table.py` | Tables, figures and paired statistics |
+| `results/final/` | All final-grid outputs (see below) |
+| `docs/` | Experimental protocols |
+| `tests/` | Unit tests (`python -m pytest -q`) |
 
-```powershell
-.runtime/python/python.exe -m pytest -q
-.runtime/python/python.exe run_experiments.py
-.runtime/python/python.exe analyze_results.py
+## Setup
+
+Python 3.11 or newer.
+
+```
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest -q
 ```
 
-On another machine, create a Python environment, `python -m pip install -r requirements.txt`, then use `python` for the same commands. Run from this project directory. For a quick trial: `python run_experiments.py --smoke --output results/smoke`. The analysis script targets the full frozen grid. Do not mix smoke and full results in the same output folder.
+## Reproducing the final 50-seed grid
 
-On Windows, `./run_all.ps1` runs tests, experiments, analysis and full result verification in order; `./run_all.ps1 -SkipExperiments` checks and rebuilds the existing results. `python make_handoff.py` creates `deliverables/EE599_PartB.zip` containing code, docs, proposal and all results, excluding the local runtime.
+The formal runner only runs at a git-tagged commit whose locked sources match `results/final/final_lock.json`. Use the `final-submission` tag.
 
-## Deliverables
-
-- `configs/frozen.json`: frozen experiment and explicit additional design decisions.
-- `bandits/environment.py`: abrupt and linear-drift environments, true local variation budgets, common random numbers.
-- `bandits/estimators.py`: frozen Estimator protocol and four baseline classes; formula-based local oracle allocation.
-- `bandits/runner.py`: public plugin runner plus tested equivalent Numba acceleration for baseline runs.
-- `bandits/metrics.py`: dynamic pseudo-regret and censored recovery delay.
-- `run_experiments.py`: 20-seed paired experiments and hindsight global-window selection.
-- `analyze_results.py`: tables, error bars, window sweeps, horizon traces and English report.
-- `results/full/`: completed experiments, raw per-seed metrics, compressed traces/actions, plots and analysis.
-- `docs/PROTOCOL.md`: exact conventions and limitations.
-- `docs/HANDOFF.md`: teammate integration and ownership.
-- `tests/test_core.py`: correctness and reference/accelerated equivalence tests.
-
-Start with `docs/PART_B.md`, `results/full/baselines_analysis.md`, and `results/full/figures/regret_vs_sparsity.png`. Project documentation and the handoff archive are in English. A separately requested Chinese research report is stored outside the handoff archive.
-
-## Follow-up sensitivity study
-
-The additional study is separate from the original frozen experiment. It tunes both global and privileged local windows on 10 training seeds, then evaluates locked choices on 20 new seeds. It includes the original environments and two repeated-change environments. See `docs/SENSITIVITY_PROTOCOL.md` for all changed assumptions and `results/sensitivity/analysis.md` for the complete results.
-
-```powershell
-.runtime/python/python.exe run_sensitivity.py
-.runtime/python/python.exe audit_global_envelope.py
-.runtime/python/python.exe analyze_sensitivity.py
-.runtime/python/python.exe verify_sensitivity.py
+```
+git checkout final-submission
+bash run_mac.sh                                  # 31 cells x 50 seeds x 26 policies, resumable
+python partc_scripts/launch_det.py               # detection sweeps
+python analyze_final_grid.py                     # Table 1, Figure 3 -> results/final/analysis/
+python partc_scripts/partc_analysis.py 50        # LAM figures and tables -> results/final/partC/
+python partc_scripts/gain_table.py               # paired gains, all cells -> partC/gains_all_cells.csv
 ```
 
-The separate Chinese follow-up report is outside the English handoff archive. The local methods in this study remain privileged fixed-window comparators, not learned LAM.
+On a 10-core laptop the grid takes about 40 minutes and the detection sweeps about 10 minutes. Existing per-seed files are skipped, so the analysis scripts can be run directly on the included results.
 
-## Independent confirmation and mechanism controls
+## Results included
 
-`configs/confirmation.json` locks settings for 50 fresh seeds and compares one jump with five jumps under matched reward geometry. It also compares memory structures at the same short window and exploration probability. See `docs/CONFIRMATION_PROTOCOL.md`, `results/confirmation/analysis.md`, and the consolidated report section in `docs/BASELINES_WRITEUP.md`.
+- `results/final/evaluation/`: per-seed regret for every method and cell (1,550 files), plus alarm logs
+- `results/final/lam_detection/`, `results/final/detection_sweep/`: LAM and GLR detection events
+- `results/final/analysis/`: Table 1, Figure 3, paired hypothesis tests
+- `results/final/partC/`: decomposition, locality, detection and baseline tables and figures
+- `results/final/RESULTS_50seed.md`: summary of the final numbers
+- `results/full/`: core single-change baseline grid
 
-```powershell
-.runtime/python/python.exe run_confirmation.py
-.runtime/python/python.exe analyze_confirmation.py
-.runtime/python/python.exe verify_confirmation.py
-```
-
-No parameters are retuned in this stage. Recovery is censored separately at the next change, and primary comparisons include a prespecified multiplicity adjustment.
-
-## Original experiment scope
-
-K=20, Gaussian sigma=0.3, T=50,000, change onset=T/2, rho in {0.05,0.1,0.25,0.5,1}, Delta in {0.5,1}, seeds 0–19. Both abrupt and drift schedules are fully evaluated. This gives 400 environment/seed scenarios × 10 executed methods = 4,000 trajectories (200 million interaction rounds); oracle-global adds 400 aliases selected from the already executed window runs. No network service or remote repository is required.
-
-## Final-report integration
-
-The compact teammate transfer is `deliverables/EE599_Team_Integration_Handoff.zip`; its `START_HERE.md` explains the estimator and policy interfaces, random-number streams, environment semantics, traces, and alarm scoring. The unified final-report protocol is in `docs/FINAL_PROTOCOL.md`, with its pinned configuration in `configs/final_report.json`. Run `python run_final_pilot.py` for B-owned reference and index-policy checks; `tune_final_baselines.py` tunes B-owned methods on seeds 100–109, then `reconcile_locality_lock.py` selects a matched GLR setting. `run_final_cell.py` requires the C-owned LAM plugin and a tagged final lock for formal evaluation. `run_final_local.py` and `scripts/final_array.sbatch` are the local and CARC launchers. `analyze_final_grid.py` generates the main figure and table after all 31×50 cell/seed files exist. These final-grid scripts are separate from the completed Part B studies above.
-
+Seeds: evaluation 0–49 (0–19 overlap earlier baseline work), tuning 100–109, pilot 3000–3004, confirmation study 2000–2049.
