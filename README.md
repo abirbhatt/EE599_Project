@@ -57,4 +57,4 @@ Seeds: evaluation 0–49 (0–19 overlap earlier baseline work), tuning 100–10
 
 ## Acknowledgments
 
-We used Claude (Anthropic) as an AI assistant for porting and testing code, running and analysing experiments, producing figures, and drafting text; the authors directed the work and checked all results.
+We used Claude's help as an AI assistant for porting and testing code, analy zing our experiments, producing figures, and drafting some of the text. the authors directed the work and checked all results.
