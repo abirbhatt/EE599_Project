@@ -54,3 +54,7 @@ On a 10-core laptop the grid takes about 40 minutes and the detection sweeps abo
 - `results/full/`: core single-change baseline grid
 
 Seeds: evaluation 0–49 (0–19 overlap earlier baseline work), tuning 100–109, pilot 3000–3004, confirmation study 2000–2049.
+
+## Acknowledgments
+
+We used Claude (Anthropic) as an AI assistant for porting and testing code, running and analysing experiments, producing figures, and drafting text; the authors directed the work and checked all results.
