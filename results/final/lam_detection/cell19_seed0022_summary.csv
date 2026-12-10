@@ -1,0 +1,13 @@
+schedule,rho,delta,seed,method,threshold,alarms,miss,stable_fa,pre_fa
+repeated,1.0,0.5,22,lam_per_arm,0.3,115,0.66,,1.92
+repeated,1.0,0.5,22,lam_per_arm,0.5,89,0.62,,1.48
+repeated,1.0,0.5,22,lam_per_arm,0.7,59,0.59,,0.4
+repeated,1.0,0.5,22,lam_global,0.3,146,0.4,,2.24
+repeated,1.0,0.5,22,lam_global,0.5,133,0.38,,1.52
+repeated,1.0,0.5,22,lam_global,0.7,177,0.3,,0.96
+repeated,1.0,0.5,22,lam_per_arm_uniform,0.3,143,0.66,,2.28
+repeated,1.0,0.5,22,lam_per_arm_uniform,0.5,94,0.56,,1.24
+repeated,1.0,0.5,22,lam_per_arm_uniform,0.7,93,0.44,,0.6
+repeated,1.0,0.5,22,lam_ucb,0.3,75,0.84,,1.56
+repeated,1.0,0.5,22,lam_ucb,0.5,35,0.93,,0.6
+repeated,1.0,0.5,22,lam_ucb,0.7,16,0.95,,0.12

@@ -1,0 +1,20 @@
+detector,method,threshold,events,miss_rate,median_delay,p75_delay,stable_fa_per_1000
+Per-arm LAM + gap,lam_per_arm,0.3,1900,0.12631578947368421,974.5,1545.5,2.1694789037123723
+Per-arm LAM + gap,lam_per_arm,0.5,1900,0.04368421052631579,1203.0,1892.0,0.9126085250164299
+Per-arm LAM + gap,lam_per_arm,0.7,1900,0.04,1410.5,2134.75,0.24337025492589134
+Global LAM + gap,lam_global,0.3,1900,0.02,294.0,757.0,3.72764543510831
+Global LAM + gap,lam_global,0.5,1900,0.006842105263157895,313.0,787.5,2.2888192706127866
+Global LAM + gap,lam_global,0.7,1900,0.002105263157894737,338.5,798.0,1.515596828562945
+Per-arm LAM + uniform ε,lam_per_arm_uniform,0.3,1900,0.13578947368421052,947.0,1457.0,2.165453002616677
+Per-arm LAM + uniform ε,lam_per_arm_uniform,0.5,1900,0.024210526315789474,1195.0,1747.0,1.0307192067659912
+Per-arm LAM + uniform ε,lam_per_arm_uniform,0.7,1900,0.004210526315789474,1430.5,2004.0,0.279889218486306
+"GLR-UCB, global restart",glr_global,5.0,1900,0.8936842105263157,690.5,2014.75,0.0
+"GLR-UCB, global restart",glr_global,10.0,1900,0.8936842105263157,701.0,2020.0,0.0
+"GLR-UCB, global restart",glr_global,15.0,1900,0.8936842105263157,701.0,2030.0,0.0
+"GLR-UCB, global restart",glr_global,20.0,1900,0.8936842105263157,711.5,2037.5,0.0
+"GLR-UCB, global restart",glr_global,25.0,1900,0.8936842105263157,716.5,2040.0,0.0
+"GLR-UCB, local restart",glr_local,5.0,1900,0.858421052631579,503.0,2069.0,0.0
+"GLR-UCB, local restart",glr_local,10.0,1900,0.868421052631579,361.0,1628.0,0.0
+"GLR-UCB, local restart",glr_local,15.0,1900,0.8694736842105263,377.0,1628.0,0.0
+"GLR-UCB, local restart",glr_local,20.0,1900,0.8710526315789474,454.0,1638.0,0.0
+"GLR-UCB, local restart",glr_local,25.0,1900,0.8726315789473684,481.0,1638.0,0.0

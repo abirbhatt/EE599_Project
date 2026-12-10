@@ -1,0 +1,13 @@
+schedule,rho,delta,seed,method,threshold,arm,change_round,delay,missed,pre_change_gap,was_pre_change_best,pulls_after
+abrupt,0.05,0.5,48,lam_per_arm,0.3,12,25000,657,False,0.11093146122310352,False,3696
+abrupt,0.05,0.5,48,lam_per_arm,0.5,12,25000,807,False,0.11093146122310352,False,3696
+abrupt,0.05,0.5,48,lam_per_arm,0.7,12,25000,894,False,0.11093146122310352,False,3696
+abrupt,0.05,0.5,48,lam_global,0.3,12,25000,2005,False,0.11093146122310352,False,2149
+abrupt,0.05,0.5,48,lam_global,0.5,12,25000,2640,False,0.11093146122310352,False,2149
+abrupt,0.05,0.5,48,lam_global,0.7,12,25000,2641,False,0.11093146122310352,False,2149
+abrupt,0.05,0.5,48,lam_per_arm_uniform,0.3,12,25000,896,False,0.11093146122310352,False,3713
+abrupt,0.05,0.5,48,lam_per_arm_uniform,0.5,12,25000,898,False,0.11093146122310352,False,3713
+abrupt,0.05,0.5,48,lam_per_arm_uniform,0.7,12,25000,899,False,0.11093146122310352,False,3713
+abrupt,0.05,0.5,48,lam_ucb,0.3,12,25000,4006,False,0.11093146122310352,False,1002
+abrupt,0.05,0.5,48,lam_ucb,0.5,12,25000,4006,False,0.11093146122310352,False,1002
+abrupt,0.05,0.5,48,lam_ucb,0.7,12,25000,4009,False,0.11093146122310352,False,1002

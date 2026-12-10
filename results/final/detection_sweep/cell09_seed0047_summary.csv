@@ -1,0 +1,11 @@
+schedule,rho,delta,seed,method,alpha,threshold,regret,alarms,stable_false_per_1000,pre_change_false_per_1000,event_miss_fraction,provisional
+abrupt,1.0,0.5,47,glr_local,0.02,5.0,549.3703726840943,15,,0.0,0.9,False
+abrupt,1.0,0.5,47,glr_local,0.02,10.0,474.32264843796713,10,,0.0,0.9,False
+abrupt,1.0,0.5,47,glr_local,0.02,15.0,412.7889020168679,6,,0.0,0.9,False
+abrupt,1.0,0.5,47,glr_local,0.02,20.0,402.8841228785461,5,,0.0,0.9,False
+abrupt,1.0,0.5,47,glr_local,0.02,25.0,394.2004197714597,4,,0.0,0.9,False
+abrupt,1.0,0.5,47,glr_global,0.02,5.0,594.1426657897981,1,,0.0,0.95,False
+abrupt,1.0,0.5,47,glr_global,0.02,10.0,594.1426657897981,1,,0.0,0.95,False
+abrupt,1.0,0.5,47,glr_global,0.02,15.0,650.5511754700957,1,,0.0,0.95,False
+abrupt,1.0,0.5,47,glr_global,0.02,20.0,650.5511754700957,1,,0.0,0.95,False
+abrupt,1.0,0.5,47,glr_global,0.02,25.0,650.5511754700957,1,,0.0,0.95,False
